@@ -1,3 +1,5 @@
+import { UiIcons } from "@/components/icons";
+
 export const mostClicked = [
   {
     name: "Skyline Tower",
@@ -62,5 +64,29 @@ export const hottest = [
     name: "GSP Estate",
     tag: "HOTTEST LISTING",
     img: "/img/fig-3.png",
+  },
+];
+
+export const navs = [
+  {
+    icon: UiIcons.Home,
+    label: "Dashboard",
+  },
+
+  {
+    icon: UiIcons.Toolbox,
+    label: "Listings",
+  },
+  {
+    icon: UiIcons.User,
+    label: "Users",
+  },
+  {
+    icon: UiIcons.Request,
+    label: "Request",
+  },
+  {
+    icon: UiIcons.Scroll,
+    label: "Applications",
   },
 ];

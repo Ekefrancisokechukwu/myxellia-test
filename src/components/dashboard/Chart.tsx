@@ -67,7 +67,7 @@ export function Chart() {
   }, []);
 
   return (
-    <div className="flex items-center flex-1 ">
+    <div className="lg:flex hidden items-center flex-1 ">
       {/* scroll left */}
       <button
         onClick={() => scroll("left")}
@@ -81,7 +81,7 @@ export function Chart() {
         <div className="flex-shrink-0 w-10   relative">
           <ChartContainer
             config={chartConfig}
-            className="max-h-[190px]  h-full  "
+            className="max-h-[190px]  h-full"
           >
             <BarChart data={fullData} width={48} height={300}>
               <YAxis
@@ -145,6 +145,41 @@ export function Chart() {
       >
         <UiIcons.CaretArrowRIght />
       </button>
+    </div>
+  );
+}
+
+export function MobileViewChart() {
+  return (
+    <div className="lg:hidden block">
+      <ChartContainer config={chartConfig} className="max-h-[170px] w-full">
+        <ResponsiveContainer>
+          <BarChart
+            data={fullData}
+            barCategoryGap={50}
+            barSize={4}
+            margin={{ bottom: -2, left: -32 }}
+          >
+            <XAxis
+              dataKey="month"
+              axisLine={false}
+              tickLine={false}
+              tickMargin={2}
+              tick={{ fontSize: 10, fill: "#919191" }}
+            />
+            <YAxis
+              tickFormatter={(value) => `${value}m`}
+              axisLine={false}
+              tickLine={false}
+              // tickMargin={2}
+              tick={{ fontSize: 10, fill: "#919191" }}
+            />
+            <Bar dataKey="applications" fill="var(--color-applications)" />
+            <Bar dataKey="interviews" fill="var(--color-interviews)" />
+            <Bar dataKey="hires" fill="var(--color-hires)" />
+          </BarChart>
+        </ResponsiveContainer>
+      </ChartContainer>
     </div>
   );
 }

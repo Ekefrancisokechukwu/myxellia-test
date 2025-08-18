@@ -3,7 +3,7 @@
 import { cn } from "@/lib/utils";
 import { useState } from "react";
 import { StatsCard } from "./StatsCard";
-import { Chart } from "./Chart";
+import { Chart, MobileViewChart } from "./Chart";
 
 export function SalesOverview() {
   const [activeFilter, setActiveFilter] = useState("1 year");
@@ -43,6 +43,7 @@ export function SalesOverview() {
       {/* Chart and Stats */}
       <div className="mt-3 grid lg:grid-cols-[1fr_auto] grid-cols-1 gap-y-3.5 gap-x-2 items-center border-t pt-4 px-4">
         <Chart />
+        <MobileViewChart />
 
         <div className="grid min-[452px]:grid-cols-2 grid-cols-1  items-center sm:gap-3.5 gap-2.5">
           {/* Total Inflow */}

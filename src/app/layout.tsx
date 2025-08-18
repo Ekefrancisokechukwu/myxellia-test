@@ -44,8 +44,12 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${euclidCircularB.variable} font-sans antialiased`}>
         <Layout.Header />
+        {/* dashboard desktop nav */}
         <Layout.DashboardNav />
+        {/* calendar side modal */}
         <Layout.Calendar />
+        {/* sidebar nav */}
+        <Layout.DashboardSideNav />
         {children}
       </body>
     </html>

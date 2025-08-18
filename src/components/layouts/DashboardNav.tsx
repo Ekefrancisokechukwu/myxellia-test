@@ -6,34 +6,13 @@ import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { SearchInput } from "../dashboard";
 import { Menu } from "lucide-react";
-
-const navs = [
-  {
-    icon: UiIcons.Home,
-    label: "Dashboard",
-  },
-
-  {
-    icon: UiIcons.Toolbox,
-    label: "Listings",
-  },
-  {
-    icon: UiIcons.User,
-    label: "Users",
-  },
-  {
-    icon: UiIcons.Request,
-    label: "Request",
-  },
-  {
-    icon: UiIcons.Scroll,
-    label: "Applications",
-  },
-];
+import { navs } from "@/constants";
+import { useSideNavStore } from "@/store";
 
 export function DashboardNav() {
   const [active, setActive] = useState("Dashboard");
   const [hoverIndicator, setHoverIndicator] = useState("");
+  const { open } = useSideNavStore();
 
   const mouseHover = (label: string) => {
     setHoverIndicator(label);
@@ -74,7 +53,7 @@ export function DashboardNav() {
             );
           })}
         </div>
-        <button className="lg:hidden inline-flex p-1">
+        <button onClick={open} className="lg:hidden inline-flex p-1">
           <Menu />
         </button>
 

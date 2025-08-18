@@ -6,7 +6,6 @@ import { UiIcons } from "../icons";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
-// Sample recruitment data
 const fullData = [
   { month: "Jan", total_inflow: 35, MRR: 28, GMV: 12 },
   { month: "Feb", total_inflow: 5, MRR: 27, GMV: 8 },
@@ -41,6 +40,12 @@ export function Chart() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
+
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const checkScroll = () => {
     if (!scrollRef.current) return;
@@ -77,63 +82,67 @@ export function Chart() {
         <UiIcons.CaretArrowLeft />
       </button>
 
-      <div className="xl:max-w-[24rem] max-w-full  scrollbar-hide flex  w-full flex-1 px-1">
-        <div className="flex-shrink-0 w-10   relative">
-          <ChartContainer
-            config={chartConfig}
-            className="max-h-[190px]  h-full"
-          >
-            <BarChart data={fullData} width={48} height={300}>
-              <YAxis
-                axisLine={false}
-                tickLine={false}
-                tickMargin={13}
-                domain={[0, 50]}
-                ticks={[0, 10, 20, 30, 40, 50]}
-                width={48}
-                tick={{ fontSize: 10, fill: "#919191" }}
-                tickFormatter={(value) => `${value}m`}
-              />
-            </BarChart>
-          </ChartContainer>
-        </div>
-
-        <div
-          ref={scrollRef}
-          className={cn(
-            "overflow-x-auto  scrollbar-hide  ",
-            canScrollRight
-              ? "inset-shadow-[-4px_0px_9px_0px_#0000000A]"
-              : "inset-shadow-[4px_0px_9px_0px_#0000000A]"
-          )}
-        >
-          <ChartContainer
-            config={chartConfig}
-            className="max-h-[170px] w-[30rem] "
-            style={{ minWidth: "100%" }}
-          >
-            <BarChart
-              data={fullData}
-              barCategoryGap={50}
-              barSize={4}
-              margin={{ bottom: -2, left: 0 }}
+      {isMounted ? (
+        <div className="xl:max-w-[24rem] max-w-full  scrollbar-hide flex  w-full flex-1 px-1">
+          <div className="flex-shrink-0 w-10   relative">
+            <ChartContainer
+              config={chartConfig}
+              className="max-h-[190px]  h-full"
             >
-              <XAxis
-                dataKey="month"
-                axisLine={false}
-                tickLine={false}
-                tickMargin={2}
-                tick={{ fontSize: 10, fill: "#919191" }}
-              />
+              <BarChart data={fullData} width={48} height={300}>
+                <YAxis
+                  axisLine={false}
+                  tickLine={false}
+                  tickMargin={13}
+                  domain={[0, 50]}
+                  ticks={[0, 10, 20, 30, 40, 50]}
+                  width={48}
+                  tick={{ fontSize: 10, fill: "#919191" }}
+                  tickFormatter={(value) => `${value}m`}
+                />
+              </BarChart>
+            </ChartContainer>
+          </div>
 
-              <ChartTooltip content={<ChartTooltipContent />} />
-              <Bar dataKey="total_inflow" fill="var(--color-total_inflow)" />
-              <Bar dataKey="MRR" fill="var(--color-MRR)" />
-              <Bar dataKey="GMV" fill="var(--color-GMV)" />
-            </BarChart>
-          </ChartContainer>
+          <div
+            ref={scrollRef}
+            className={cn(
+              "overflow-x-auto  scrollbar-hide  ",
+              canScrollRight
+                ? "inset-shadow-[-4px_0px_9px_0px_#0000000A]"
+                : "inset-shadow-[4px_0px_9px_0px_#0000000A]"
+            )}
+          >
+            <ChartContainer
+              config={chartConfig}
+              className="max-h-[170px] w-[30rem] "
+              style={{ minWidth: "100%" }}
+            >
+              <BarChart
+                data={fullData}
+                barCategoryGap={50}
+                barSize={4}
+                margin={{ bottom: -2, left: 0 }}
+              >
+                <XAxis
+                  dataKey="month"
+                  axisLine={false}
+                  tickLine={false}
+                  tickMargin={2}
+                  tick={{ fontSize: 10, fill: "#919191" }}
+                />
+
+                <ChartTooltip content={<ChartTooltipContent />} />
+                <Bar dataKey="total_inflow" fill="var(--color-total_inflow)" />
+                <Bar dataKey="MRR" fill="var(--color-MRR)" />
+                <Bar dataKey="GMV" fill="var(--color-GMV)" />
+              </BarChart>
+            </ChartContainer>
+          </div>
         </div>
-      </div>
+      ) : (
+        <div className="bg-neutral-100 flex-1 rounded-xl animate-pulse  h-[170px] self-stretch"></div>
+      )}
 
       {/* scroll right */}
       <button
@@ -148,35 +157,45 @@ export function Chart() {
 }
 
 export function MobileViewChart() {
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
   return (
     <div className="lg:hidden block">
-      <ChartContainer config={chartConfig} className="max-h-[170px] w-full">
-        <ResponsiveContainer>
-          <BarChart
-            data={fullData}
-            barCategoryGap={50}
-            barSize={4}
-            margin={{ bottom: -2, left: -32 }}
-          >
-            <XAxis
-              dataKey="month"
-              axisLine={false}
-              tickLine={false}
-              tickMargin={2}
-              tick={{ fontSize: 10, fill: "#919191" }}
-            />
-            <YAxis
-              tickFormatter={(value) => `${value}m`}
-              axisLine={false}
-              tickLine={false}
-              tick={{ fontSize: 10, fill: "#919191" }}
-            />
-            <Bar dataKey="total_inflow" fill="var(--color-total_inflow)" />
-            <Bar dataKey="MRR" fill="var(--color-MRR)" />
-            <Bar dataKey="GMV" fill="var(--color-GMV)" />
-          </BarChart>
-        </ResponsiveContainer>
-      </ChartContainer>
+      {isMounted ? (
+        <ChartContainer config={chartConfig} className="max-h-[170px] w-full">
+          <ResponsiveContainer>
+            <BarChart
+              data={fullData}
+              barCategoryGap={50}
+              barSize={4}
+              margin={{ bottom: -2, left: -32 }}
+            >
+              <XAxis
+                dataKey="month"
+                axisLine={false}
+                tickLine={false}
+                tickMargin={2}
+                tick={{ fontSize: 10, fill: "#919191" }}
+              />
+              <YAxis
+                tickFormatter={(value) => `${value}m`}
+                axisLine={false}
+                tickLine={false}
+                tick={{ fontSize: 10, fill: "#919191" }}
+              />
+              <Bar dataKey="total_inflow" fill="var(--color-total_inflow)" />
+              <Bar dataKey="MRR" fill="var(--color-MRR)" />
+              <Bar dataKey="GMV" fill="var(--color-GMV)" />
+            </BarChart>
+          </ResponsiveContainer>
+        </ChartContainer>
+      ) : (
+        <div className="bg-neutral-100 flex-1 rounded-xl animate-pulse   h-[170px]  w-full"></div>
+      )}
     </div>
   );
 }

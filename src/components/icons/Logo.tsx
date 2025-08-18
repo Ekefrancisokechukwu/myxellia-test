@@ -4,7 +4,7 @@ export function Logo({ className, ...props }: IconProps) {
   return (
     <svg
       className={className}
-      width="130"
+      width="154"
       height="26"
       viewBox="0 0 154 26"
       fill="none"

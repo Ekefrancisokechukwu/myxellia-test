@@ -6,7 +6,7 @@ import { StatsCard } from "./StatsCard";
 import { Chart, MobileViewChart } from "./Chart";
 
 export function SalesOverview() {
-  const [activeFilter, setActiveFilter] = useState("1 year");
+  const [activeFilter] = useState("1 year");
 
   return (
     <div className="bg-white rounded-2xl border py-4">

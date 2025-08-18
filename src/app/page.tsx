@@ -1,5 +1,4 @@
 import {
-  BudgetModal,
   ListingOverview,
   SalesOverview,
   Showcase,
@@ -24,9 +23,6 @@ export default function Home() {
       <div className="mt-5">
         <Showcase />
       </div>
-
-      {/* Modals */}
-      <BudgetModal />
     </main>
   );
 }

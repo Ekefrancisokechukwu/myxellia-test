@@ -46,10 +46,10 @@ export default function RootLayout({
         <Layout.Header />
         {/* dashboard desktop nav */}
         <Layout.DashboardNav />
-        {/* calendar side modal */}
+        {/*  modals */}
         <Layout.Calendar />
-        {/* sidebar nav */}
         <Layout.DashboardSideNav />
+        <Layout.BudgetModal />
         {children}
       </body>
     </html>

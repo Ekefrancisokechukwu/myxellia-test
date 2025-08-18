@@ -26,7 +26,7 @@ export function Calendar() {
     <aside
       aria-label="calendar"
       className={cn(
-        " bg-[#0D0D0D] text-white  flex flex-col fixed max-w-[25rem] w-full transition-transform ease-out duration-300 min-h-[calc(100vh_-_4.5rem)] top-[4.5rem] right-0 z-50",
+        " bg-[#0D0D0D] text-white flex flex-col  fixed max-w-[25rem] w-full transition-transform ease-out duration-300 h-[calc(100vh_-_4.5rem)] top-[4.5rem] right-0 z-50",
         isOpen ? "translate-0" : "translate-x-full"
       )}
     >
@@ -44,8 +44,8 @@ export function Calendar() {
       </div>
       {/* main clendar */}
 
-      <div className="  py-5 flex  flex-1 overflow-y-auto  max-h-[30rem]">
-        <ScrollArea className="flex-1 w-full px-5 ">
+      <div className="  py-5 flex  flex-1  overflow-y-auto  ">
+        <ScrollArea className=" w-full px-5 h-full">
           <DayPicker
             animate
             navLayout="around"

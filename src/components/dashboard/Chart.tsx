@@ -8,31 +8,31 @@ import { cn } from "@/lib/utils";
 
 // Sample recruitment data
 const fullData = [
-  { month: "Jan", applications: 35, interviews: 28, hires: 12 },
-  { month: "Feb", applications: 5, interviews: 27, hires: 8 },
-  { month: "Mar", applications: 15, interviews: 6, hires: 3 },
-  { month: "Apr", applications: 15, interviews: 25, hires: 9 },
-  { month: "May", applications: 12, interviews: 3, hires: 7 },
-  { month: "Jun", applications: 37, interviews: 49, hires: 6 },
-  { month: "Jul", applications: 24, interviews: 36, hires: 18 },
-  { month: "Aug", applications: 24, interviews: 6, hires: 19 },
-  { month: "Sep", applications: 37, interviews: 33, hires: 6 },
-  { month: "Oct", applications: 28, interviews: 22, hires: 14 },
-  { month: "Nov", applications: 31, interviews: 18, hires: 11 },
-  { month: "Dec", applications: 19, interviews: 25, hires: 8 },
+  { month: "Jan", total_inflow: 35, MRR: 28, GMV: 12 },
+  { month: "Feb", total_inflow: 5, MRR: 27, GMV: 8 },
+  { month: "Mar", total_inflow: 15, MRR: 6, GMV: 3 },
+  { month: "Apr", total_inflow: 15, MRR: 25, GMV: 9 },
+  { month: "May", total_inflow: 12, MRR: 3, GMV: 7 },
+  { month: "Jun", total_inflow: 37, MRR: 49, GMV: 6 },
+  { month: "Jul", total_inflow: 24, MRR: 36, GMV: 18 },
+  { month: "Aug", total_inflow: 24, MRR: 6, GMV: 19 },
+  { month: "Sep", total_inflow: 37, MRR: 33, GMV: 6 },
+  { month: "Oct", total_inflow: 28, MRR: 22, GMV: 14 },
+  { month: "Nov", total_inflow: 31, MRR: 18, GMV: 11 },
+  { month: "Dec", total_inflow: 19, MRR: 25, GMV: 8 },
 ];
 
 const chartConfig = {
-  applications: {
-    label: "Applications",
+  total_inflow: {
+    label: "Total Inflow",
     color: "hsl(221, 83%, 53%)",
   },
-  interviews: {
-    label: "Interviews",
+  MRR: {
+    label: "MRR",
     color: "hsl(142, 76%, 36%)",
   },
-  hires: {
-    label: "Hires",
+  GMV: {
+    label: "GMV",
     color: "hsl(0, 84%, 60%)",
   },
 };
@@ -112,27 +112,25 @@ export function Chart() {
             className="max-h-[170px] w-[30rem] "
             style={{ minWidth: "100%" }}
           >
-            <ResponsiveContainer>
-              <BarChart
-                data={fullData}
-                barCategoryGap={50}
-                barSize={4}
-                margin={{ bottom: -2, left: 0 }}
-              >
-                <XAxis
-                  dataKey="month"
-                  axisLine={false}
-                  tickLine={false}
-                  tickMargin={2}
-                  tick={{ fontSize: 10, fill: "#919191" }}
-                />
+            <BarChart
+              data={fullData}
+              barCategoryGap={50}
+              barSize={4}
+              margin={{ bottom: -2, left: 0 }}
+            >
+              <XAxis
+                dataKey="month"
+                axisLine={false}
+                tickLine={false}
+                tickMargin={2}
+                tick={{ fontSize: 10, fill: "#919191" }}
+              />
 
-                <ChartTooltip content={<ChartTooltipContent />} />
-                <Bar dataKey="applications" fill="var(--color-applications)" />
-                <Bar dataKey="interviews" fill="var(--color-interviews)" />
-                <Bar dataKey="hires" fill="var(--color-hires)" />
-              </BarChart>
-            </ResponsiveContainer>
+              <ChartTooltip content={<ChartTooltipContent />} />
+              <Bar dataKey="total_inflow" fill="var(--color-total_inflow)" />
+              <Bar dataKey="MRR" fill="var(--color-MRR)" />
+              <Bar dataKey="GMV" fill="var(--color-GMV)" />
+            </BarChart>
           </ChartContainer>
         </div>
       </div>
@@ -171,12 +169,11 @@ export function MobileViewChart() {
               tickFormatter={(value) => `${value}m`}
               axisLine={false}
               tickLine={false}
-              // tickMargin={2}
               tick={{ fontSize: 10, fill: "#919191" }}
             />
-            <Bar dataKey="applications" fill="var(--color-applications)" />
-            <Bar dataKey="interviews" fill="var(--color-interviews)" />
-            <Bar dataKey="hires" fill="var(--color-hires)" />
+            <Bar dataKey="total_inflow" fill="var(--color-total_inflow)" />
+            <Bar dataKey="MRR" fill="var(--color-MRR)" />
+            <Bar dataKey="GMV" fill="var(--color-GMV)" />
           </BarChart>
         </ResponsiveContainer>
       </ChartContainer>

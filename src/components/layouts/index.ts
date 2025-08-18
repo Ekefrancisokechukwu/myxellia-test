@@ -1,3 +1,4 @@
+import { BudgetModal } from "./BudgetModal";
 import { Calendar } from "./Calendar";
 import { DashboardNav } from "./DashboardNav";
 import { DashboardSideNav } from "./DashboardSideNav";
@@ -8,4 +9,5 @@ export const Layout = {
   DashboardNav,
   DashboardSideNav,
   Calendar,
+  BudgetModal,
 };

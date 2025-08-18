@@ -21,16 +21,17 @@ export function BudgetModal() {
       />
       <div
         className={cn(
-          "h-[36rem] transition-all duration-150 ease-linear overflow-hidden w-[27.4rem] rounded-[10px] bg-white z-50  fixed top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2",
+          "xl:h-[36rem] h-[30rem] transition-all flex flex-col duration-150 ease-linear overflow-hidden max-w-[27.4rem] w-full rounded-[10px] bg-white z-50  fixed top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2",
           isOpen
             ? "scale-100 visible opacity-100"
             : "scale-95 invisible opacity-0"
         )}
       >
-        <div className="flex  items-center justify-center bg-[#0C2841] pt-5 px-5">
+        <div className="sm:flex hidden  items-center justify-center bg-[#0C2841] pt-5 px-5">
           <BgPattern />
         </div>
-        <div className="py-7 px-9 flex flex-col gap-y-5.5 ">
+
+        <div className="py-7 flex-1 xl:overflow-visible  overflow-y-auto  px-9 flex flex-col gap-y-5.5 ">
           <div className="flex gap-x-3 items-center">
             <UiIcons.Settings />{" "}
             <div className="flex flex-col gap-y-1">
@@ -68,8 +69,8 @@ export function BudgetModal() {
             </div>
           </div>
           <button
-            // onClick={close}
-            className="w-full active:scale-95 transition-all duration-200 hover:bg-black-80/90 rounded-full bg-black-80 text-white font-medium h-[2.88rem]"
+            onClick={close}
+            className="w-full mt-auto active:scale-95 transition-all duration-200 hover:bg-black-80/90 rounded-full bg-black-80 text-white font-medium py-3 h-[2.88rem]"
           >
             Create Budget
           </button>
@@ -84,6 +85,7 @@ const BgPattern = () => (
   <svg
     width="386"
     height="187"
+    className="lg:scale-100 scale-95 origin-bottom"
     viewBox="0 0 386 187"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
